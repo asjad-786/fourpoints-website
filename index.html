@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Four Points by Sheraton Lahore | Overview</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #fff; color: #222; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── TOP NAV ── */
+    .top-nav {
+      background: #fff;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.15;
+    }
+    .logo-mark {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      width: 28px;
+      height: 28px;
+    }
+    .logo-mark span {
+      display: block;
+      border-radius: 50%;
+      width: 12px;
+      height: 12px;
+    }
+    .dot-blue  { background: #1B6FAB; }
+    .dot-red   { background: #C0392B; }
+    .dot-green { background: #27AE60; }
+    .dot-gold  { background: #F39C12; }
+
+    .logo-text { line-height: 1.2; }
+    .logo-text .line1 {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #1a1a1a;
+      text-transform: uppercase;
+    }
+    .logo-text .line2 {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #1a1a1a;
+      text-transform: uppercase;
+    }
+    .logo-text .line3 {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: #555;
+      text-transform: uppercase;
+    }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      list-style: none;
+    }
+    .nav-links li a {
+      display: block;
+      padding: 28px 18px;
+      font-size: 14px;
+      font-weight: 400;
+      color: #444;
+      letter-spacing: 0.01em;
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links li a:hover { color: #111; border-bottom-color: #999; }
+    .nav-links li a.active { font-weight: 700; color: #111; border-bottom-color: #111; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .hamburger span { display: block; width: 22px; height: 2px; background: #333; }
+
+    /* ── HOTEL INFO BAR ── */
+    .hotel-bar {
+      background: #fff;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hotel-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hotel-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111;
+      white-space: nowrap;
+    }
+    .hotel-rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rating-dots {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .rating-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #2D8FB3;
+    }
+    .rating-dot.half {
+      background: linear-gradient(to right, #2D8FB3 50%, #ccc 50%);
+    }
+    .rating-score {
+      font-size: 14px;
+      color: #333;
+      font-weight: 500;
+    }
+    .reviews-link {
+      font-size: 14px;
+      color: #333;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .hotel-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .hotel-bar-right a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #111;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+    .hotel-bar-right a i { font-size: 14px; color: #333; }
+
+    /* ── BOOKING BAR ── */
+    .booking-bar {
+      background: #fff;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 0 32px;
+      display: flex;
+      align-items: stretch;
+      min-height: 72px;
+    }
+    .booking-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12px 28px 12px 0;
+      position: relative;
+    }
+    .booking-col + .booking-col {
+      padding-left: 28px;
+      border-left: 1px solid #e0e0e0;
+    }
+    .booking-col-icon {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .booking-col-icon i { font-size: 14px; color: #555; }
+    .booking-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 4px;
+    }
+    .booking-dates {
+      font-size: 15px;
+      font-weight: 400;
+      color: #111;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .booking-dates .arrow { color: #555; font-size: 13px; }
+
+    .booking-select-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .booking-select {
+      appearance: none;
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-weight: 400;
+      color: #111;
+      padding-right: 24px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .booking-select-wrap .chevron {
+      position: absolute;
+      right: 0;
+      pointer-events: none;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .booking-btn-wrap {
+      display: flex;
+      align-items: center;
+      padding-left: 28px;
+      margin-left: auto;
+    }
+    .btn-view-rates {
+      background: #2D8FB3;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 28px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      letter-spacing: 0.02em;
+      transition: background 0.2s;
+    }
+    .btn-view-rates:hover { background: #2078a0; }
+
+    /* ── HERO SLIDER ── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 210px);
+      min-height: 400px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+    .slide.active { opacity: 1; }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Slider Controls */
+    .slider-controls {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0;
+      z-index: 10;
+    }
+    .slider-pill {
+      background: rgba(30, 30, 30, 0.80);
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      backdrop-filter: blur(4px);
+    }
+    .slider-arrow {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+      opacity: 0.9;
+      transition: opacity 0.2s;
+    }
+    .slider-arrow:hover { opacity: 1; }
+
+    .slider-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.7);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s;
+      padding: 0;
+    }
+    .slider-dot.active {
+      background: #fff;
+      border-color: #fff;
+    }
+
+    .gallery-pill {
+      background: rgba(30, 30, 30, 0.80);
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      margin-left: 12px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .gallery-pill:hover { background: rgba(0,0,0,0.90); }
+    .gallery-pill i { color: #fff; font-size: 14px; }
+    .gallery-pill span {
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+    }
+
+    /* ── DATE PICKER OVERLAY ── */
+    .date-picker-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0,0,0,0.08);
+    }
+    .date-picker-overlay.open { display: block; }
+
+    .date-picker-panel {
+      position: absolute;
+      top: 210px; /* below booking bar */
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid #e5e5e5;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 28px 48px 36px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      z-index: 1000;
+    }
+
+    /* Close button */
+    .dp-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: #555;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px 8px;
+    }
+    .dp-close:hover { color: #111; }
+
+    /* Specific / Flexible toggle */
+    .dp-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 32px;
+    }
+    .dp-toggle-btn {
+      padding: 10px 28px;
+      border: 1px solid #ccc;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      color: #555;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .dp-toggle-btn:first-child { border-radius: 50px 0 0 50px; border-right: none; }
+    .dp-toggle-btn:last-child  { border-radius: 0 50px 50px 0; }
+    .dp-toggle-btn.active {
+      background: #2D8FB3;
+      border-color: #2D8FB3;
+      color: #fff;
+    }
+
+    /* Calendars row */
+    .dp-calendars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      position: relative;
+    }
+
+    /* Month nav arrows */
+    .dp-nav {
+      position: absolute;
+      top: 0;
+      background: none;
+      border: none;
+      font-size: 15px;
+      color: #444;
+      cursor: pointer;
+      padding: 0 8px;
+      line-height: 1;
+    }
+    .dp-nav.prev-month { left: -20px; }
+    .dp-nav.next-month { right: -20px; }
+    .dp-nav:hover { color: #111; }
+
+    /* Single calendar */
+    .dp-cal { }
+    .dp-cal-header {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .dp-day-names {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .dp-day-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: #444;
+      padding: 4px 0;
+    }
+    .dp-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+    .dp-day {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      font-size: 14px;
+      color: #222;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: background 0.15s, color 0.15s;
+      position: relative;
+      user-select: none;
+    }
+    .dp-day:hover:not(.dp-day-disabled):not(.dp-day-other):not(.dp-day-selected) {
+      background: #f0f0f0;
+    }
+    .dp-day-other { color: #ccc; cursor: default; }
+    .dp-day-disabled { color: #ddd; cursor: default; pointer-events: none; }
+    .dp-day-selected {
+      background: #111 !important;
+      color: #fff !important;
+      border-radius: 50%;
+    }
+    .dp-day-in-range {
+      background: #e8f4f8;
+      border-radius: 0;
+      color: #111;
+    }
+    .dp-day-range-start {
+      border-radius: 50% 0 0 50%;
+    }
+    .dp-day-range-end {
+      border-radius: 0 50% 50% 0;
+    }
+    .dp-day-today:not(.dp-day-selected) {
+      font-weight: 700;
+      color: #2D8FB3;
+    }
+
+    /* Done button */
+    .dp-done-wrap {
+      text-align: center;
+      margin-top: 32px;
+    }
+    .dp-done-btn {
+      background: #fff;
+      border: 1.5px solid #222;
+      border-radius: 50px;
+      padding: 13px 56px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, color 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .dp-done-btn:hover {
+      background: #111;
+      color: #fff;
+    }
+
+    /* ── WELCOME SECTION ── */
+    .welcome-section {
+      background: #fff;
+      border-top: 1px solid #e5e5e5;
+      padding: 60px 32px 64px;
+      text-align: center;
+    }
+    .welcome-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .welcome-heading {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #111;
+      line-height: 1.2;
+      margin-bottom: 28px;
+    }
+    .welcome-body {
+      max-width: 980px;
+      margin: 0 auto;
+      font-size: 16px;
+      color: #333;
+      line-height: 1.85;
+      text-align: center;
+    }
+    .welcome-body .see-link {
+      color: #111;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .welcome-body .see-link:hover { color: #2D8FB3; }
+
+    /* ── ROOMS & GUESTS DROPDOWN ── */
+    .rg-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 998;
+    }
+    .rg-overlay.open { display: block; }
+    .rg-panel {
+      position: absolute;
+      top: 210px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      width: 520px;
+      border-radius: 4px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+      z-index: 999;
+      padding: 28px 36px 28px;
+    }
+    .rg-close {
+      position: absolute;
+      top: 14px; right: 18px;
+      background: none; border: none;
+      font-size: 20px; cursor: pointer; color: #555;
+    }
+    .rg-close:hover { color: #111; }
+    .rg-max-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #b5905a;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .rg-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .rg-row:last-of-type { border-bottom: none; }
+    .rg-row-label { font-size: 16px; font-weight: 600; color: #111; }
+    .rg-row-sub { font-size: 12px; color: #888; margin-top: 3px; }
+    .rg-counter {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .rg-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid #bbb;
+      background: none;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: #333;
+      line-height: 1;
+      transition: border-color 0.2s;
+    }
+    .rg-btn:hover { border-color: #111; color: #111; }
+    .rg-btn:disabled { opacity: 0.3; cursor: default; }
+    .rg-count { font-size: 16px; font-weight: 600; color: #111; min-width: 20px; text-align: center; }
+    .rg-done-wrap { text-align: center; margin-top: 20px; }
+    .rg-done-btn {
+      padding: 12px 48px;
+      border: 1.5px solid #222;
+      border-radius: 50px;
+      background: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, color 0.2s;
+    }
+    .rg-done-btn:hover { background: #111; color: #fff; }
+
+    /* ── ROOMS & SUITES SECTION ── */
+    .rs-section {
+      background: #f0efed;
+      padding: 52px 0 0;
+      overflow: hidden;
+    }
+    .rs-inner { padding: 0 32px; }
+
+    .rs-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 28px;
+    }
+
+    .rs-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    /* 01 ——— 05 counter */
+    .rs-counter {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .rs-num {
+      font-size: 13px;
+      font-weight: 600;
+      color: #111;
+      min-width: 22px;
+    }
+    .rs-progress-track {
+      width: 220px;
+      height: 2px;
+      background: #bbb;
+      position: relative;
+    }
+    .rs-progress-fill {
+      position: absolute;
+      left: 0; top: 0;
+      height: 100%;
+      background: #1a2f5a;
+      transition: width 0.45s ease;
+      width: 0%;
+    }
+
+    /* Prev / Next */
+    .rs-nav {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .rs-prev-btn, .rs-next-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: none;
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: #111;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0;
+    }
+    .rs-prev-btn { margin-right: 40px; }
+    .rs-prev-btn:disabled, .rs-next-btn:disabled { color: #bbb; cursor: default; }
+    .rs-prev-btn:disabled .rs-line { background: #bbb; }
+
+    .rs-line {
+      display: block;
+      width: 90px;
+      height: 1.5px;
+      background: #111;
+    }
+    .rs-arrow { font-size: 18px; line-height: 1; }
+
+    /* Cards track */
+    .rs-track-wrap { overflow: hidden; }
+    .rs-track {
+      display: flex;
+      gap: 14px;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+    .rs-card {
+      flex-shrink: 0;
+      width: calc(42% - 10px);
+      cursor: pointer;
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+    }
+
+    .rs-card-img {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+    }
+    .rs-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+      display: block;
+    }
+    .rs-card:hover .rs-card-img img { transform: scale(1.04); }
+
+    .rs-expand {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      background: rgba(40,40,40,0.72);
+      border: none;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #fff;
+      font-size: 14px;
+      transition: background 0.2s;
+      backdrop-filter: blur(2px);
+    }
+    .rs-expand:hover { background: rgba(0,0,0,0.90); }
+
+    .rs-card-body {
+      padding: 18px 22px 22px;
+    }
+    .rs-card-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .rs-card-name span { font-size: 16px; color: #444; font-weight: 400; }
+    .rs-card-divider {
+      border: none;
+      border-top: 1px solid #e0e0e0;
+      margin: 0 0 16px;
+    }
+    .rs-view-rates {
+      display: inline-block;
+      padding: 9px 22px;
+      background: #2D8FB3;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 0.3px;
+      transition: background 0.2s;
+    }
+    .rs-view-rates:hover { background: #236e8c; }
+
+    /* ── FEATURED AMENITIES SECTION ── */
+    .amenities-section {
+      background: #fff;
+      padding: 60px 48px 70px;
+    }
+    .amenities-heading {
+      text-align: center;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #111;
+      margin-bottom: 36px;
+      text-transform: uppercase;
+    }
+    .amenities-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+    .am-tab {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 12px 28px;
+      font-size: 15px;
+      font-weight: 400;
+      color: #888;
+      cursor: pointer;
+      font-family: inherit;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .am-tab.active {
+      color: #111;
+      font-weight: 700;
+      border-bottom: 3px solid #2D8FB3;
+    }
+    .amenities-tab-line {
+      border: none;
+      border-top: 1px solid #ddd;
+      margin: 0 0 36px;
+    }
+    .am-panel { display: none; }
+    .am-panel.active { display: block; }
+
+    .am-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .am-panel-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111;
+      font-family: Georgia, serif;
+    }
+    .am-included-badge {
+      font-size: 13px;
+      color: #555;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .am-included-badge i { color: #2D8FB3; font-size: 15px; }
+
+    .am-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px 16px;
+    }
+    .am-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .am-icon {
+      color: #2D8FB3;
+      font-size: 20px;
+      margin-top: 2px;
+      min-width: 22px;
+      text-align: center;
+    }
+    .am-item-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .am-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: #111;
+      line-height: 1.4;
+    }
+    .am-name.am-link {
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .am-sub {
+      font-size: 12px;
+      color: #777;
+    }
+    .am-check { color: #2D8FB3; font-size: 13px; }
+
+    /* ── HOTEL INFORMATION SECTION ── */
+    .hotel-info-section {
+      background: #f5f5f5;
+      padding: 52px 48px 60px;
+      border-top: 1px solid #e5e5e5;
+    }
+    .hotel-info-heading {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .hotel-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 32px;
+    }
+    .hi-col { display: flex; flex-direction: column; gap: 20px; }
+    .hi-item { display: flex; align-items: flex-start; gap: 13px; }
+    .hi-icon {
+      color: #2D8FB3;
+      font-size: 18px;
+      min-width: 20px;
+      margin-top: 2px;
+      text-align: center;
+    }
+    .hi-icon.hi-p {
+      font-weight: 900;
+      font-size: 20px;
+      font-family: Georgia, serif;
+    }
+    .hi-item-text { display: flex; flex-direction: column; gap: 3px; }
+    .hi-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #111;
+      line-height: 1.4;
+    }
+    .hi-label.hi-link {
+      text-decoration: underline;
+      cursor: pointer;
+      color: #111;
+    }
+    .hi-sub { font-size: 13px; color: #666; line-height: 1.5; }
+
+    /* ── DINING DARK SECTION ── */
+    .dining-dark {
+      background: #111;
+      padding: 90px 32px;
+      text-align: center;
+    }
+    .dining-dark-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 28px;
+    }
+    .dining-dark-desc {
+      font-size: 16px;
+      color: #ccc;
+      line-height: 1.75;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* ── MORE WAYS TO ENJOY YOUR STAY ── */
+    .mweys-section {
+      background: #fff;
+      padding: 60px 0 60px;
+      border-top: 1px solid #e5e5e5;
+    }
+    .mweys-heading {
+      text-align: center;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 32px;
+      padding: 0 48px;
+    }
+    .mweys-tabs {
+      display: flex;
+      justify-content: center;
+    }
+    .mweys-tab {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 12px 40px;
+      font-size: 16px;
+      font-weight: 400;
+      color: #888;
+      cursor: pointer;
+      font-family: inherit;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .mweys-tab.active {
+      color: #111;
+      font-weight: 700;
+      border-bottom: 3px solid #2D8FB3;
+    }
+    .mweys-divider {
+      border: none;
+      border-top: 1px solid #ddd;
+      margin: 0;
+    }
+    .mweys-panel { display: none; }
+    .mweys-panel.active { display: flex; align-items: stretch; max-width: 1200px; margin: 0 auto; border: 1px solid #e5e5e5; }
+    .mweys-img-wrap { width: 58%; flex-shrink: 0; }
+    .mweys-img-wrap img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+    .mweys-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 52px;
+    }
+    .mweys-label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #888;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .mweys-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 18px;
+    }
+    .mweys-desc {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.75;
+      max-width: 300px;
+    }
+
+    /* ── GETTING HERE SECTION ── */
+    .getting-here-section {
+      background: #111;
+      display: flex;
+      min-height: 480px;
+    }
+    .gh-left {
+      width: 42%;
+      flex-shrink: 0;
+      padding: 60px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .gh-label {
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      color: #aaa;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+    .gh-heading {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      line-height: 1.1;
+      letter-spacing: 1px;
+    }
+    .gh-address {
+      font-size: 15px;
+      color: #ccc;
+      line-height: 1.85;
+    }
+    .gh-map { flex: 1; }
+    .gh-map iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 480px;
+      border: none;
+      display: block;
+    }
+
+    /* ── PROPERTY DETAILS & FAQ ── */
+    .prop-details-section {
+      background: #fff;
+      padding: 60px 120px;
+      border-top: 1px solid #e5e5e5;
+    }
+    .prop-faq-section {
+      background: #fff;
+      padding: 0 120px 60px;
+    }
+    .pd-heading {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 8px;
+    }
+    .pd-accordion-item { border-bottom: 1px solid #ccc; }
+    .pd-accordion-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: none;
+      border: none;
+      padding: 22px 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 16px;
+      color: #111;
+      text-align: left;
+    }
+    .pd-chevron { font-size: 18px; color: #333; transition: transform 0.3s; }
+    .pd-accordion-btn.open .pd-chevron { transform: rotate(180deg); }
+    .pd-accordion-content { display: none; padding-bottom: 28px; }
+    .pd-accordion-content.open { display: block; }
+    .pd-content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 48px;
+      border-top: 1px solid #ddd;
+      padding-top: 20px;
+      margin-top: 4px;
+    }
+    .pd-col-title { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 10px; }
+    .pd-col-item { font-size: 14px; color: #333; padding: 3px 0; line-height: 1.6; }
+    .pd-info-para { font-size: 14px; color: #333; line-height: 1.7; margin-bottom: 20px; }
+    .pd-info-para a { color: #2D8FB3; text-decoration: underline; }
+    .pd-col-sub { font-size: 13px; font-weight: 600; color: #111; margin: 16px 0 8px; }
+    .pd-col-divider { border: none; border-top: 1px solid #ddd; margin: 14px 0; }
+
+    /* ── FOOTER NAV SECTION ── */
+    .footer-nav-section {
+      background: #f7f7f7;
+      padding: 48px 60px 52px;
+      border-top: 1px solid #e0e0e0;
+    }
+    .fn-brand {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 26px;
+      font-weight: 900;
+      color: #111;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .fn-dividers {
+      display: flex;
+      gap: 680px;
+      margin-bottom: 28px;
+    }
+    .fn-divider-line {
+      width: 60px;
+      height: 1px;
+      background: #bbb;
+    }
+    .fn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+    }
+    .fn-links { display: flex; flex-direction: column; gap: 14px; }
+    .fn-link {
+      font-size: 15px;
+      color: #111;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .fn-link:hover { color: #2D8FB3; }
+    .fn-address {
+      font-size: 14px;
+      color: #333;
+      line-height: 2;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    /* ── MAIN FOOTER ── */
+    .main-footer {
+      background: #1a1a1a;
+      padding: 0 60px;
+      color: #fff;
+    }
+    .footer-breadcrumb {
+      padding: 22px 0;
+      font-size: 13px;
+      color: #ccc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #333;
+    }
+    .footer-breadcrumb a { color: #ccc; text-decoration: none; }
+    .footer-breadcrumb a:hover { color: #fff; }
+    .footer-breadcrumb .sep { color: #666; font-size: 11px; }
+    .footer-accordion-item { border-bottom: 1px solid #333; }
+    .footer-acc-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: none;
+      border: none;
+      padding: 22px 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      text-align: left;
+    }
+    .footer-acc-chevron { font-size: 18px; color: #aaa; transition: transform 0.3s; }
+    .footer-acc-btn.open .footer-acc-chevron { transform: rotate(180deg); }
+    .footer-acc-content { display: none; padding: 0 0 24px; }
+    .footer-acc-content.open { display: block; }
+    .footer-acc-links {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px 24px;
+    }
+    .footer-acc-links a { font-size: 13px; color: #bbb; text-decoration: none; }
+    .footer-acc-links a:hover { color: #fff; }
+    .footer-social-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 28px 0;
+      border-bottom: 1px solid #333;
+    }
+    .footer-follow-label { font-size: 15px; font-weight: 600; color: #fff; margin-right: 8px; }
+    .footer-social-icon {
+      color: #fff;
+      font-size: 20px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-social-icon:hover { color: #2D8FB3; }
+    .footer-copyright-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0 12px;
+    }
+    .footer-copyright-text { font-size: 12px; color: #888; }
+    .footer-lang {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #bbb;
+    }
+    .footer-legal-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 4px;
+      padding-bottom: 28px;
+    }
+    .footer-legal-row a {
+      font-size: 12px;
+      color: #888;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .footer-legal-row a:hover { color: #ccc; }
+    .footer-legal-row a::after { content: '>'; color: #555; font-size: 10px; margin-left: 4px; }
+    .footer-legal-row a:last-child::after { content: ''; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      /* Nav */
+      .top-nav { padding: 0 16px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      /* Hotel bar */
+      .hotel-bar { padding: 12px 16px; flex-direction: column; align-items: flex-start; gap: 10px; }
+      .hotel-bar-right { gap: 16px; }
+      /* Booking bar */
+      .booking-bar { padding: 0 16px; flex-wrap: wrap; }
+      .booking-col { padding: 12px 16px 12px 0; }
+      .booking-col + .booking-col { padding-left: 16px; }
+      .booking-btn-wrap { padding: 12px 0; margin-left: 0; width: 100%; }
+      .btn-view-rates { width: 100%; text-align: center; justify-content: center; }
+      /* Hero */
+      .hero { height: 55vw; min-height: 280px; }
+      /* Welcome */
+      .welcome-section { padding: 40px 24px; }
+      .welcome-heading { font-size: 28px; }
+      /* Rooms slider */
+      .rs-inner { padding: 36px 16px 0; }
+      .rs-card { width: calc(75% - 10px); }
+      .rs-controls { flex-direction: column; align-items: flex-start; gap: 16px; }
+      /* Amenities */
+      .amenities-section { padding: 40px 24px 50px; }
+      .amenities-heading { font-size: 26px; }
+      .am-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 12px; }
+      .am-tab { padding: 10px 16px; font-size: 13px; }
+      /* Hotel Info */
+      .hotel-info-section { padding: 40px 24px 50px; }
+      .hotel-info-grid { grid-template-columns: 1fr; gap: 24px; }
+      /* More Ways */
+      .mweys-section { padding: 40px 0 40px; }
+      .mweys-heading { font-size: 26px; padding: 0 24px; }
+      .mweys-tabs { gap: 0; }
+      .mweys-tab { padding: 10px 18px; font-size: 14px; }
+      .mweys-panel.active { flex-direction: column; max-width: 100%; }
+      .mweys-img-wrap { width: 100%; }
+      .mweys-img-wrap img { height: 280px; }
+      .mweys-content { padding: 28px 24px; }
+      /* Getting Here */
+      .getting-here-section { flex-direction: column; }
+      .gh-left { width: 100%; padding: 40px 24px; }
+      .gh-map iframe { min-height: 320px; }
+      /* Property Details */
+      .prop-details-section { padding: 40px 24px; }
+      .prop-faq-section { padding: 0 24px 40px; }
+      .pd-content-grid { grid-template-columns: 1fr; }
+      /* Footer Nav */
+      .footer-nav-section { padding: 36px 24px; }
+      .fn-grid { grid-template-columns: 1fr; gap: 28px; }
+      .fn-dividers { display: none; }
+      /* Main Footer */
+      .main-footer { padding: 0 24px; }
+      .footer-acc-links { grid-template-columns: repeat(2, 1fr); }
+      .footer-copyright-row { flex-direction: column; gap: 8px; }
+      /* Dining dark */
+      .dining-dark { padding: 60px 24px; }
+      .dining-dark-title { font-size: 26px; }
+      /* Rooms & Guests panel */
+      .rg-panel { width: 90%; left: 5%; transform: none; }
+    }
+
+    @media (max-width: 600px) {
+      .hotel-name { font-size: 17px; }
+      .hotel-bar-right { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .booking-bar { flex-direction: column; }
+      .booking-col + .booking-col { border-left: none; border-top: 1px solid #e0e0e0; padding: 12px 0; }
+      .booking-col { padding: 12px 0; }
+      /* Amenities single col on small screens */
+      .am-grid { grid-template-columns: 1fr; }
+      .am-tab { padding: 8px 12px; font-size: 12px; }
+      /* Rooms slider full width */
+      .rs-card { width: calc(88% - 10px); }
+      /* More Ways */
+      .mweys-img-wrap img { height: 220px; }
+      .mweys-title { font-size: 24px; }
+      /* Getting Here */
+      .gh-heading { font-size: 30px; }
+      /* Footer */
+      .footer-acc-links { grid-template-columns: 1fr; }
+      .footer-legal-row { gap: 4px; }
+      .fn-brand { font-size: 20px; }
+      /* Property Details */
+      .pd-content-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       TOP NAV
+  ══════════════════════════════════════ -->
+  <nav class="top-nav">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">
+        <span class="dot-blue"></span>
+        <span class="dot-red"></span>
+        <span class="dot-green"></span>
+        <span class="dot-gold"></span>
+      </div>
+      <div class="logo-text">
+        <div class="line1">Four</div>
+        <div class="line2">Points</div>
+        <div class="line3">by Sheraton</div>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Overview</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="rooms.html">Accommodations</a></li>
+      <li><a href="dining.html">Dining</a></li>
+      <li><a href="experiences.html">Experiences</a></li>
+      <li><a href="events.html">Events</a></li>
+    </ul>
+
+    <button class="hamburger" onclick="this.classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       HOTEL INFO BAR
+  ══════════════════════════════════════ -->
+  <div class="hotel-bar">
+    <div class="hotel-bar-left">
+      <span class="hotel-name">Four Points by Sheraton Lahore</span>
+      <div class="hotel-rating">
+        <div class="rating-dots">
+          <div class="rating-dot"></div>
+          <div class="rating-dot"></div>
+          <div class="rating-dot"></div>
+          <div class="rating-dot"></div>
+          <div class="rating-dot half"></div>
+        </div>
+        <span class="rating-score">4.1</span>
+        <span style="color:#888; font-size:14px;">•</span>
+        <a href="reviews.html" class="reviews-link">340 Reviews</a>
+      </div>
+    </div>
+    <div class="hotel-bar-right">
+      <a href="contact.html">
+        <i class="fas fa-map-marker-alt"></i> VIEW MAP
+      </a>
+      <a href="tel:+6498715125">
+        <i class="fas fa-phone"></i> +64 9 871 5125
+      </a>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       BOOKING BAR
+  ══════════════════════════════════════ -->
+  <div class="booking-bar">
+    <div class="booking-col" id="dates-col" onclick="openDatePicker()" style="cursor:pointer;">
+      <div class="booking-col-icon">
+        <i class="far fa-calendar-alt"></i>
+        <span class="booking-label" id="nights-label">Dates (1 Night)</span>
+      </div>
+      <div class="booking-dates">
+        <span id="checkin-display">Sat, Jun 27</span>
+        <span class="arrow">→</span>
+        <span id="checkout-display">Sun, Jun 28</span>
+      </div>
+    </div>
+
+    <div class="booking-col" id="rg-col" onclick="openRoomGuests()" style="cursor:pointer;">
+      <div class="booking-label">Rooms &amp; Guests</div>
+      <div class="booking-select-wrap">
+        <span class="booking-select" id="rg-display" style="font-size:15px; font-weight:500; color:#111; padding:0;">1 Room, 1 Adult</span>
+        <i class="fas fa-chevron-up chevron" id="rg-chevron" style="transition:transform 0.3s;"></i>
+      </div>
+    </div>
+
+    <div class="booking-col">
+      <div class="booking-label">Special Rates</div>
+      <div class="booking-select-wrap">
+        <select class="booking-select" id="special-rates">
+          <option>Lowest Regular Rate</option>
+          <option>AAA / CAA Rate</option>
+          <option>Senior Discount</option>
+          <option>Government Rate</option>
+          <option>Marriott Bonvoy Member Rate</option>
+        </select>
+        <i class="fas fa-chevron-down chevron"></i>
+      </div>
+    </div>
+
+    <div class="booking-btn-wrap">
+      <button class="btn-view-rates" onclick="alert('Booking system coming soon!')">View Rates</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       ROOMS & GUESTS DROPDOWN
+  ══════════════════════════════════════ -->
+  <div class="rg-overlay" id="rg-overlay" onclick="closeRGOutside(event)">
+    <div class="rg-panel" id="rg-panel">
+      <button class="rg-close" onclick="closeRoomGuests()">&#10005;</button>
+      <div class="rg-max-label">Maximum 8 Guests Per Room</div>
+
+      <!-- Rooms -->
+      <div class="rg-row">
+        <div>
+          <div class="rg-row-label">Rooms</div>
+          <div class="rg-row-sub">(Max: 3 Rooms/person)</div>
+        </div>
+        <div class="rg-counter">
+          <button class="rg-btn" id="rooms-minus" onclick="rgChange('rooms',-1)" disabled>&#8722;</button>
+          <span class="rg-count" id="rooms-count">1</span>
+          <button class="rg-btn" id="rooms-plus" onclick="rgChange('rooms',1)">&#43;</button>
+        </div>
+      </div>
+
+      <!-- Adults -->
+      <div class="rg-row">
+        <div>
+          <div class="rg-row-label">Adults</div>
+          <div class="rg-row-sub">(Max: 8 total guests/room)</div>
+        </div>
+        <div class="rg-counter">
+          <button class="rg-btn" id="adults-minus" onclick="rgChange('adults',-1)" disabled>&#8722;</button>
+          <span class="rg-count" id="adults-count">1</span>
+          <button class="rg-btn" id="adults-plus" onclick="rgChange('adults',1)">&#43;</button>
+        </div>
+      </div>
+
+      <!-- Children -->
+      <div class="rg-row">
+        <div>
+          <div class="rg-row-label">Children</div>
+          <div class="rg-row-sub">(Max: 8 total guests/room)</div>
+        </div>
+        <div class="rg-counter">
+          <button class="rg-btn" id="children-minus" onclick="rgChange('children',-1)" disabled>&#8722;</button>
+          <span class="rg-count" id="children-count">0</span>
+          <button class="rg-btn" id="children-plus" onclick="rgChange('children',1)">&#43;</button>
+        </div>
+      </div>
+
+      <div class="rg-done-wrap">
+        <button class="rg-done-btn" onclick="doneRoomGuests()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       DATE PICKER OVERLAY
+  ══════════════════════════════════════ -->
+  <div class="date-picker-overlay" id="dp-overlay" onclick="closeDatePickerOutside(event)">
+    <div class="date-picker-panel" id="dp-panel">
+      <button class="dp-close" onclick="closeDatePicker()">&#10005;</button>
+
+      <!-- Specific / Flexible toggle -->
+      <div class="dp-toggle">
+        <button class="dp-toggle-btn active" id="btn-specific" onclick="setMode('specific')">Specific Dates</button>
+        <button class="dp-toggle-btn" id="btn-flexible" onclick="setMode('flexible')">Flexible Dates</button>
+      </div>
+
+      <!-- Two calendars -->
+      <div class="dp-calendars">
+        <button class="dp-nav prev-month" onclick="changeMonth(-1)">&#8249;</button>
+        <button class="dp-nav next-month" onclick="changeMonth(1)">&#8250;</button>
+        <div class="dp-cal" id="cal-left"></div>
+        <div class="dp-cal" id="cal-right"></div>
+      </div>
+
+      <!-- Done button -->
+      <div class="dp-done-wrap">
+        <button class="dp-done-btn" onclick="doneDatePicker()">Done</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       HERO SLIDER
+  ══════════════════════════════════════ -->
+  <div class="hero" id="hero">
+
+    <div class="slide active">
+      <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1920&q=85&fit=crop" alt="Four Points by Sheraton Lahore Exterior" />
+    </div>
+
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=85&fit=crop&crop=center" alt="Restaurant" />
+    </div>
+
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1530541930197-ff16ac917b0e?w=1920&q=85&fit=crop" alt="Swimming Pool" />
+    </div>
+
+    <!-- Controls -->
+    <div class="slider-controls">
+      <div class="slider-pill">
+        <button class="slider-arrow" id="prev-btn" aria-label="Previous">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="slider-dots" id="dots-wrap">
+          <button class="slider-dot active" data-index="0"></button>
+          <button class="slider-dot" data-index="1"></button>
+          <button class="slider-dot" data-index="2"></button>
+        </div>
+        <button class="slider-arrow" id="next-btn" aria-label="Next">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+      <a href="gallery.html" class="gallery-pill">
+        <i class="far fa-image"></i>
+        <span>Gallery</span>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════
+       WELCOME SECTION
+  ══════════════════════════════════════ -->
+  <section class="welcome-section">
+    <span class="welcome-label">Welcome to Four Points by Sheraton Auckland</span>
+    <h2 class="welcome-heading">Convenient Business hotel in Auckland</h2>
+    <p class="welcome-body" id="welcome-text">
+      Four Points by Sheraton Auckland is in one of the best hotels in Auckland and known for its comfort, convenience, and quality service. Step out for great local shopping, sports, museums and more. We're just minutes away from the city's historic downtown and financial center. It is one of the best hotels near Mall Road Auckland. Plus, a short walk takes you to the Walled City. And we're conveniently located near major highways and offer shuttle service to the Auckland Airport. Stay your way with the modern amenities you expect and the style you want in one of our 117 spacious guestrooms. Four Points by Sheraton also considered the best 5 star hotels in Auckland. It strives to provide a memorable experience for its guests. If you need to take care of business, there's a large workspace for you too. Start your day with breakfast at the Auckland Gates Cafe and end it with delicious BBQ cuisine at our Rooftop Restaurant Koyla-The Barbecue, open 19:30 until 23:30. In-room dining is also available 24 hours.
+      <a class="see-link" onclick="toggleWelcome(this)">See Less</a>
+    </p>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       ROOMS & SUITES SECTION
+  ══════════════════════════════════════ -->
+  <section class="rs-section">
+    <div class="rs-inner">
+
+      <h2 class="rs-title">Rooms &amp; Suites</h2>
+
+      <div class="rs-controls">
+        <!-- Counter + progress -->
+        <div class="rs-counter">
+          <span class="rs-num" id="rs-cur">01</span>
+          <div class="rs-progress-track">
+            <div class="rs-progress-fill" id="rs-fill"></div>
+          </div>
+          <span class="rs-num">05</span>
+        </div>
+        <!-- Prev / Next -->
+        <div class="rs-nav">
+          <button class="rs-prev-btn" id="rs-prev" onclick="rsMove(-1)" disabled>
+            Prev <span class="rs-line"></span>
+          </button>
+          <button class="rs-next-btn" id="rs-next" onclick="rsMove(1)">
+            <span class="rs-line"></span> <span class="rs-arrow">→</span> Next
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /rs-inner -->
+
+    <!-- Cards track (outside padding so 3rd card bleeds to edge) -->
+    <div style="padding-left:32px; overflow:hidden;">
+      <div class="rs-track" id="rs-track">
+
+        <!-- Card 1: Classic Room -->
+        <div class="rs-card">
+          <div class="rs-card-img">
+            <img src="images/rooms/fp-lhefp-guestroom-10263-82242_Classic-Hor.jpg" alt="Classic Room" loading="lazy" />
+            <button class="rs-expand" title="Expand"><i class="fas fa-expand"></i></button>
+          </div>
+          <div class="rs-card-body">
+            <div class="rs-card-name">Classic <span>&rsaquo;</span></div>
+            <hr class="rs-card-divider" />
+            <button class="rs-view-rates">View Rates</button>
+          </div>
+        </div>
+
+        <!-- Card 2: Classic Room (twin) -->
+        <div class="rs-card">
+          <div class="rs-card-img">
+            <img src="images/rooms/fp-lhefp-twin-guestroom-41464-14572_Classic-Hor.jpg" alt="Classic Room Twin" loading="lazy" />
+            <button class="rs-expand" title="Expand"><i class="fas fa-expand"></i></button>
+          </div>
+          <div class="rs-card-body">
+            <div class="rs-card-name">Classic <span>&rsaquo;</span></div>
+            <hr class="rs-card-divider" />
+            <button class="rs-view-rates">View Rates</button>
+          </div>
+        </div>
+
+        <!-- Card 3: Executive Room -->
+        <div class="rs-card">
+          <div class="rs-card-img">
+            <img src="images/rooms/fp-lhefp-guestroom-with-view-33033-92581_Classic-Hor.jpg" alt="Executive Room" loading="lazy" />
+            <button class="rs-expand" title="Expand"><i class="fas fa-expand"></i></button>
+          </div>
+          <div class="rs-card-body">
+            <div class="rs-card-name">Executive Room <span>&rsaquo;</span></div>
+            <hr class="rs-card-divider" />
+            <button class="rs-view-rates">View Rates</button>
+          </div>
+        </div>
+
+        <!-- Card 4: Executive Room (alt) -->
+        <div class="rs-card">
+          <div class="rs-card-img">
+            <img src="images/rooms/fp-lhefp-twin-bed-36857_Classic-Hor.jpg" alt="Executive Room" loading="lazy" />
+            <button class="rs-expand" title="Expand"><i class="fas fa-expand"></i></button>
+          </div>
+          <div class="rs-card-body">
+            <div class="rs-card-name">Executive Room <span>&rsaquo;</span></div>
+            <hr class="rs-card-divider" />
+            <button class="rs-view-rates">View Rates</button>
+          </div>
+        </div>
+
+        <!-- Card 5: Business Suite -->
+        <div class="rs-card">
+          <div class="rs-card-img">
+            <img src="images/rooms/fp-lhefp-single-guestroom-21980-51859_Classic-Hor.jpg" alt="Business Suite" loading="lazy" />
+            <button class="rs-expand" title="Expand"><i class="fas fa-expand"></i></button>
+          </div>
+          <div class="rs-card-body">
+            <div class="rs-card-name">Business Suite <span>&rsaquo;</span></div>
+            <hr class="rs-card-divider" />
+            <button class="rs-view-rates">View Rates</button>
+          </div>
+        </div>
+
+        <!-- Clones for circular loop (cards 1 & 2 repeated) -->
+        <div class="rs-card rs-clone">
+          <div class="rs-card-img">
+            <img src="images/rooms/fp-lhefp-guestroom-10263-82242_Classic-Hor.jpg" alt="Classic Room" loading="lazy" />
+            <button class="rs-expand" title="Expand"><i class="fas fa-expand"></i></button>
+          </div>
+          <div class="rs-card-body">
+            <div class="rs-card-name">Classic <span>&rsaquo;</span></div>
+            <hr class="rs-card-divider" />
+            <button class="rs-view-rates">View Rates</button>
+          </div>
+        </div>
+        <div class="rs-card rs-clone">
+          <div class="rs-card-img">
+            <img src="images/rooms/fp-lhefp-twin-guestroom-41464-14572_Classic-Hor.jpg" alt="Classic Room Twin" loading="lazy" />
+            <button class="rs-expand" title="Expand"><i class="fas fa-expand"></i></button>
+          </div>
+          <div class="rs-card-body">
+            <div class="rs-card-name">Classic <span>&rsaquo;</span></div>
+            <hr class="rs-card-divider" />
+            <button class="rs-view-rates">View Rates</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FEATURED AMENITIES ON-SITE
+  ══════════════════════════════════════ -->
+  <section class="amenities-section">
+    <h2 class="amenities-heading">Featured Amenities On-Site</h2>
+
+    <!-- Tabs -->
+    <div class="amenities-tabs">
+      <button class="am-tab active" onclick="amSwitch(this,'am-property')">Property Amenities (13)</button>
+      <button class="am-tab" onclick="amSwitch(this,'am-room')">Room Amenities (1)</button>
+      <button class="am-tab" onclick="amSwitch(this,'am-services')">Hotel Services (8)</button>
+      <button class="am-tab" onclick="amSwitch(this,'am-all')">View All (22)</button>
+    </div>
+    <hr class="amenities-tab-line" />
+
+    <!-- Panel 1: Property Amenities -->
+    <div class="am-panel active" id="am-property">
+      <div class="am-panel-header">
+        <h3 class="am-panel-title">Property Amenities On-Site</h3>
+      </div>
+      <div class="am-grid">
+        <div class="am-item">
+          <i class="fas fa-leaf am-icon"></i>
+          <div class="am-item-text"><span class="am-name am-link">Sustainability</span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-utensils am-icon"></i>
+          <div class="am-item-text">
+            <span class="am-name am-link">Restaurant On-Site</span>
+            <span class="am-sub">3 Restaurants</span>
+          </div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-gift am-icon"></i>
+          <div class="am-item-text"><span class="am-name">Gift Shop</span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-check am-icon"></i>
+          <div class="am-item-text"><span class="am-name">Convenience Store</span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-bed am-icon"></i>
+          <div class="am-item-text"><span class="am-name">All-Suites</span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-swimmer am-icon"></i>
+          <div class="am-item-text"><span class="am-name am-link">Outdoor Pool</span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-layer-group am-icon"></i>
+          <div class="am-item-text">
+            <span class="am-name">Fresh Linen Provided</span>
+            <span class="am-sub">All Rooms/Suites</span>
+          </div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-chart-bar am-icon"></i>
+          <div class="am-item-text"><span class="am-name">Business Center</span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-door-open am-icon"></i>
+          <div class="am-item-text"><span class="am-name am-link">Meeting Space</span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-check am-icon"></i>
+          <div class="am-item-text"><span class="am-name">Hair Salon</span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-spa am-icon"></i>
+          <div class="am-item-text"><span class="am-name am-link">Spa</span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-dumbbell am-icon"></i>
+          <div class="am-item-text">
+            <span class="am-name am-link">Fitness Center</span>
+            <span class="am-sub">Fee applies</span>
+          </div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-tshirt am-icon"></i>
+          <div class="am-item-text"><span class="am-name">On-Site Laundry</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Room Amenities -->
+    <div class="am-panel" id="am-room">
+      <div class="am-panel-header">
+        <h3 class="am-panel-title">Room Amenities On-Site</h3>
+        <div class="am-included-badge"><i class="fas fa-check-circle"></i> included amenity (1)</div>
+      </div>
+      <div class="am-grid">
+        <div class="am-item">
+          <i class="fas fa-wifi am-icon"></i>
+          <div class="am-item-text">
+            <span class="am-name">Complimentary Wi-Fi <i class="fas fa-check-circle am-check"></i></span>
+            <span class="am-sub">Free for Marriott Bonvoy Members</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3: Hotel Services -->
+    <div class="am-panel" id="am-services">
+      <div class="am-panel-header">
+        <h3 class="am-panel-title">Hotel Services On-Site</h3>
+        <div class="am-included-badge"><i class="fas fa-check-circle"></i> included amenities (2)</div>
+      </div>
+      <div class="am-grid">
+        <div class="am-item">
+          <i class="fas fa-tshirt am-icon"></i>
+          <div class="am-item-text"><span class="am-name">Valet Dry Cleaning</span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-clock am-icon"></i>
+          <div class="am-item-text"><span class="am-name">24 Hour Room Service</span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-concierge-bell am-icon"></i>
+          <div class="am-item-text"><span class="am-name">Room Service</span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-phone-volume am-icon"></i>
+          <div class="am-item-text"><span class="am-name">Wake-Up Calls <i class="fas fa-check-circle am-check"></i></span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-bed am-icon"></i>
+          <div class="am-item-text"><span class="am-name">Turndown Service <i class="fas fa-check-circle am-check"></i></span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-hands-helping am-icon"></i>
+          <div class="am-item-text"><span class="am-name">Service Request</span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-user-tie am-icon"></i>
+          <div class="am-item-text"><span class="am-name">Concierge</span></div>
+        </div>
+        <div class="am-item">
+          <i class="fas fa-broom am-icon"></i>
+          <div class="am-item-text">
+            <span class="am-name">Housekeeping</span>
+            <span class="am-sub">Daily</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 4: View All -->
+    <div class="am-panel" id="am-all">
+      <div class="am-panel-header">
+        <h3 class="am-panel-title">All Amenities On-Site</h3>
+        <div class="am-included-badge"><i class="fas fa-check-circle"></i> included amenities (3)</div>
+      </div>
+      <div class="am-grid">
+        <div class="am-item"><i class="fas fa-leaf am-icon"></i><div class="am-item-text"><span class="am-name am-link">Sustainability</span></div></div>
+        <div class="am-item"><i class="fas fa-utensils am-icon"></i><div class="am-item-text"><span class="am-name am-link">Restaurant On-Site</span><span class="am-sub">3 Restaurants</span></div></div>
+        <div class="am-item"><i class="fas fa-gift am-icon"></i><div class="am-item-text"><span class="am-name">Gift Shop</span></div></div>
+        <div class="am-item"><i class="fas fa-check am-icon"></i><div class="am-item-text"><span class="am-name">Convenience Store</span></div></div>
+        <div class="am-item"><i class="fas fa-bed am-icon"></i><div class="am-item-text"><span class="am-name">All-Suites</span></div></div>
+        <div class="am-item"><i class="fas fa-swimmer am-icon"></i><div class="am-item-text"><span class="am-name am-link">Outdoor Pool</span></div></div>
+        <div class="am-item"><i class="fas fa-layer-group am-icon"></i><div class="am-item-text"><span class="am-name">Fresh Linen Provided</span><span class="am-sub">All Rooms/Suites</span></div></div>
+        <div class="am-item"><i class="fas fa-chart-bar am-icon"></i><div class="am-item-text"><span class="am-name">Business Center</span></div></div>
+        <div class="am-item"><i class="fas fa-door-open am-icon"></i><div class="am-item-text"><span class="am-name am-link">Meeting Space</span></div></div>
+        <div class="am-item"><i class="fas fa-check am-icon"></i><div class="am-item-text"><span class="am-name">Hair Salon</span></div></div>
+        <div class="am-item"><i class="fas fa-spa am-icon"></i><div class="am-item-text"><span class="am-name am-link">Spa</span></div></div>
+        <div class="am-item"><i class="fas fa-dumbbell am-icon"></i><div class="am-item-text"><span class="am-name am-link">Fitness Center</span><span class="am-sub">Fee applies</span></div></div>
+        <div class="am-item"><i class="fas fa-tshirt am-icon"></i><div class="am-item-text"><span class="am-name">On-Site Laundry</span></div></div>
+        <div class="am-item"><i class="fas fa-wifi am-icon"></i><div class="am-item-text"><span class="am-name">Complimentary Wi-Fi <i class="fas fa-check-circle am-check"></i></span><span class="am-sub">Free for Marriott Bonvoy Members</span></div></div>
+        <div class="am-item"><i class="fas fa-tshirt am-icon"></i><div class="am-item-text"><span class="am-name">Valet Dry Cleaning</span></div></div>
+        <div class="am-item"><i class="fas fa-clock am-icon"></i><div class="am-item-text"><span class="am-name">24 Hour Room Service</span></div></div>
+        <div class="am-item"><i class="fas fa-concierge-bell am-icon"></i><div class="am-item-text"><span class="am-name">Room Service</span></div></div>
+        <div class="am-item"><i class="fas fa-phone-volume am-icon"></i><div class="am-item-text"><span class="am-name">Wake-Up Calls <i class="fas fa-check-circle am-check"></i></span></div></div>
+        <div class="am-item"><i class="fas fa-bed am-icon"></i><div class="am-item-text"><span class="am-name">Turndown Service <i class="fas fa-check-circle am-check"></i></span></div></div>
+        <div class="am-item"><i class="fas fa-hands-helping am-icon"></i><div class="am-item-text"><span class="am-name">Service Request</span></div></div>
+        <div class="am-item"><i class="fas fa-user-tie am-icon"></i><div class="am-item-text"><span class="am-name">Concierge</span></div></div>
+        <div class="am-item"><i class="fas fa-broom am-icon"></i><div class="am-item-text"><span class="am-name">Housekeeping</span><span class="am-sub">Daily</span></div></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       HOTEL INFORMATION
+  ══════════════════════════════════════ -->
+  <section class="hotel-info-section">
+    <h2 class="hotel-info-heading">Hotel Information</h2>
+    <div class="hotel-info-grid">
+
+      <!-- Column 1: Check-in / Check-out -->
+      <div class="hi-col">
+        <div class="hi-item">
+          <i class="far fa-clock hi-icon"></i>
+          <div class="hi-item-text"><span class="hi-label">Check-in: 2:00 pm</span></div>
+        </div>
+        <div class="hi-item">
+          <i class="far fa-clock hi-icon"></i>
+          <div class="hi-item-text"><span class="hi-label">Check-out: 12:00 pm</span></div>
+        </div>
+        <div class="hi-item">
+          <i class="fas fa-check hi-icon"></i>
+          <div class="hi-item-text"><span class="hi-label">Minimum Age to Check In 18</span></div>
+        </div>
+        <div class="hi-item">
+          <i class="fas fa-wheelchair hi-icon"></i>
+          <div class="hi-item-text"><span class="hi-label hi-link">See Accessibility Features</span></div>
+        </div>
+      </div>
+
+      <!-- Column 2: Front Desk / Pet Policy -->
+      <div class="hi-col">
+        <div class="hi-item">
+          <i class="far fa-bell hi-icon"></i>
+          <div class="hi-item-text">
+            <span class="hi-label">Front Desk</span>
+            <span class="hi-sub">Staffed</span>
+          </div>
+        </div>
+        <div class="hi-item">
+          <i class="fas fa-paw hi-icon"></i>
+          <div class="hi-item-text">
+            <span class="hi-label">Pet Policy</span>
+            <span class="hi-sub">Pets Not Allowed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3: Parking -->
+      <div class="hi-col">
+        <div class="hi-item">
+          <span class="hi-icon hi-p">P</span>
+          <div class="hi-item-text">
+            <span class="hi-label">Parking</span>
+            <span class="hi-sub">Complimentary On-Site Parking</span>
+            <span class="hi-sub">Complimentary Valet Parking</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       DINING DARK SECTION
+  ══════════════════════════════════════ -->
+  <section class="dining-dark">
+    <h2 class="dining-dark-title">Auckland Gates Cafe</h2>
+    <p class="dining-dark-desc">Auckland Gates Cafe' is known for producing the best of world cuisine with its distinctive creativity and flavors exploding on your taste buds, restaurant offers 24 hours a la carte besides New Zealand &amp; Continental buffet, breakfast, lunch, Hi-Tea and Dinner</p>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       MORE WAYS TO ENJOY YOUR STAY
+  ══════════════════════════════════════ -->
+  <section class="mweys-section">
+    <h2 class="mweys-heading">More Ways to Enjoy Your Stay</h2>
+
+    <div class="mweys-tabs">
+      <button class="mweys-tab active" onclick="mweysSwitch(this,'mweys-spa')">Spa</button>
+      <button class="mweys-tab" onclick="mweysSwitch(this,'mweys-fitness')">Fitness</button>
+      <button class="mweys-tab" onclick="mweysSwitch(this,'mweys-swimming')">Swimming</button>
+    </div>
+    <hr class="mweys-divider" />
+
+    <!-- Spa Panel -->
+    <div class="mweys-panel active" id="mweys-spa">
+      <div class="mweys-img-wrap">
+        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=900&q=80&fit=crop" alt="Spa" />
+      </div>
+      <div class="mweys-content">
+        <span class="mweys-label">Spa</span>
+        <h3 class="mweys-title">Scissors Saloon</h3>
+        <p class="mweys-desc">Be immersed by the ambiance where massages, facials, manicure &amp; waxing are the tip of the pampering you deserve</p>
+      </div>
+    </div>
+
+    <!-- Fitness Panel -->
+    <div class="mweys-panel" id="mweys-fitness">
+      <div class="mweys-img-wrap">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=80&fit=crop" alt="Gym" />
+      </div>
+      <div class="mweys-content">
+        <span class="mweys-label">Fitness</span>
+        <h3 class="mweys-title">Gym</h3>
+        <p class="mweys-desc">When you are finished with your routine, sweat out some Calories by taking advantage of Gym</p>
+      </div>
+    </div>
+
+    <!-- Swimming Panel -->
+    <div class="mweys-panel" id="mweys-swimming">
+      <div class="mweys-img-wrap">
+        <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=900&q=80&fit=crop" alt="Swimming Pool" />
+      </div>
+      <div class="mweys-content">
+        <span class="mweys-label">Swimming</span>
+        <h3 class="mweys-title">Health Club</h3>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       GETTING HERE
+  ══════════════════════════════════════ -->
+  <section class="getting-here-section">
+
+    <div class="gh-left">
+      <span class="gh-label">Our Location</span>
+      <h2 class="gh-heading">Getting Here</h2>
+      <p class="gh-address">
+        Four Points by Sheraton Auckland<br>
+        396 Queen Street, Main Reception Entrance<br>
+        110 Mayoral Dr,<br>
+        Auckland, New Zealand, 1010
+      </p>
+      <p class="gh-address" style="margin-top:20px;">
+        Tel: <a href="tel:+6498715125" style="color:#fff; text-decoration:underline;">+64 9 871 5125</a><br>
+        <a href="mailto:sheratonaucklandinfo@gmail.com" style="color:#fff; text-decoration:underline;">sheratonaucklandinfo@gmail.com</a>
+      </p>
+    </div>
+
+    <div class="gh-map">
+      <iframe
+        src="https://maps.google.com/maps?q=396+Queen+Street+Auckland+CBD+New+Zealand+1010&z=16&output=embed"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       PROPERTY DETAILS
+  ══════════════════════════════════════ -->
+  <section class="prop-details-section">
+    <h2 class="pd-heading">Property Details</h2>
+
+    <!-- General Information -->
+    <div class="pd-accordion-item">
+      <button class="pd-accordion-btn" onclick="pdToggle(this)">
+        General Information
+        <span class="pd-chevron">&#8964;</span>
+      </button>
+      <div class="pd-accordion-content">
+        <div class="pd-content-grid">
+          <div>
+            <div class="pd-col-title">Policies and Payments</div>
+            <div class="pd-col-item">Accepts: Credit Cards</div>
+          </div>
+          <div>
+            <div class="pd-col-title">Services</div>
+            <div class="pd-col-item">24-hour Front Desk</div>
+            <div class="pd-col-item">Concierge desk service</div>
+            <div class="pd-col-item">Currency Exchange</div>
+            <div class="pd-col-item">Property has elevators</div>
+            <div class="pd-col-item">Languages spoken by staff: English, Maori</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accessibility Information -->
+    <div class="pd-accordion-item">
+      <button class="pd-accordion-btn" onclick="pdToggle(this)">
+        Accessibility Information
+        <span class="pd-chevron">&#8964;</span>
+      </button>
+      <div class="pd-accordion-content">
+        <hr class="pd-col-divider" />
+        <p class="pd-info-para">For more information about the physical features of our accessible rooms, common areas or special services relating to a specific disability please call <a href="tel:+6498715125">+64 9 871 5125</a>. Click <a href="#">here</a> to see accessible rooms types at this hotel.</p>
+        <div class="pd-content-grid">
+          <div>
+            <div class="pd-col-title">Accessible Hotel Features</div>
+            <div class="pd-col-item">Property has elevators</div>
+            <hr class="pd-col-divider" />
+            <div class="pd-col-sub">Accessible Areas with Accessible Routes from Public Entrance</div>
+            <div class="pd-col-item">Entrance to On-Site Business Center is Accessible</div>
+            <div class="pd-col-item">Entrance to On-Site Fitness Center is Accessible</div>
+            <div class="pd-col-item">Entrance to On-Site Spa is Accessible</div>
+            <div class="pd-col-item">Main Entrance is Accessible</div>
+            <div class="pd-col-item">Meeting Spaces are Accessible</div>
+            <div class="pd-col-item">Room and Suites Access through the Interior Corridor</div>
+          </div>
+          <div>
+            <div class="pd-col-title">Guest Room Accessibility</div>
+            <div class="pd-col-item">Accessible Vanities</div>
+            <div class="pd-col-item">Adjustable Height Hand-Held Shower Wand</div>
+            <div class="pd-col-item">Alarm Clock Telephone Ringers</div>
+            <div class="pd-col-item">Bathtub Grab Rails</div>
+            <div class="pd-col-item">Deadbolts on Guest Room and Suites Doors</div>
+            <div class="pd-col-item">Electronic Room Key</div>
+            <div class="pd-col-item">Guest Room and Suites Doors Self-Closing</div>
+            <div class="pd-col-item">Lever Handles on Guest Room Doors</div>
+            <div class="pd-col-item">Lowered Deadbolts on Guest Room Doors</div>
+            <div class="pd-col-item">Lowered Electrical Outlets</div>
+            <div class="pd-col-item">Lowered Viewports in Guest Room Doors</div>
+            <div class="pd-col-item">Mobility accessible rooms</div>
+            <div class="pd-col-item">Room Windows Open</div>
+            <div class="pd-col-item">Safety Chains and/or Latches on Guest Doors</div>
+            <div class="pd-col-item">Secondary Locks on Room Windows</div>
+            <div class="pd-col-item">Toilet Seat at Wheelchair Height - Toilet for Disabled</div>
+            <div class="pd-col-item">Viewports in Guest Room and Suites Doors</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sustainability Information -->
+    <div class="pd-accordion-item">
+      <button class="pd-accordion-btn" onclick="pdToggle(this)">
+        Sustainability Information
+        <span class="pd-chevron">&#8964;</span>
+      </button>
+      <div class="pd-accordion-content">
+        <hr class="pd-col-divider" />
+        <div class="pd-col-title">Footprints</div>
+        <div class="pd-col-item">Carbon Footprint: 26.74 kg per room night</div>
+        <div class="pd-col-item">Water Footprint: 168.17 liters per room night</div>
+        <hr class="pd-col-divider" style="margin-top:20px;" />
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FREQUENTLY ASKED QUESTIONS
+  ══════════════════════════════════════ -->
+  <section class="prop-faq-section">
+    <h2 class="pd-heading" style="margin-bottom:8px; padding-top:40px;">Frequently Asked Questions</h2>
+
+    <div class="pd-accordion-item">
+      <button class="pd-accordion-btn" onclick="pdToggle(this)">
+        What are the check-in and check-out times at Four Points by Sheraton Auckland?
+        <span class="pd-chevron">&#8964;</span>
+      </button>
+      <div class="pd-accordion-content">
+        <p class="pd-info-para">Check-in time is 2:00 PM and check-out time is 12:00 PM. Early check-in and late check-out may be available upon request, subject to availability.</p>
+      </div>
+    </div>
+
+    <div class="pd-accordion-item">
+      <button class="pd-accordion-btn" onclick="pdToggle(this)">
+        Is parking available at Four Points by Sheraton Auckland?
+        <span class="pd-chevron">&#8964;</span>
+      </button>
+      <div class="pd-accordion-content">
+        <p class="pd-info-para">Yes, complimentary on-site parking and complimentary valet parking are available for hotel guests.</p>
+      </div>
+    </div>
+
+    <div class="pd-accordion-item">
+      <button class="pd-accordion-btn" onclick="pdToggle(this)">
+        Does Four Points by Sheraton Auckland have a swimming pool?
+        <span class="pd-chevron">&#8964;</span>
+      </button>
+      <div class="pd-accordion-content">
+        <p class="pd-info-para">Yes, the hotel features an outdoor pool available to all guests. Poolside service with light refreshments and drinks is also available.</p>
+      </div>
+    </div>
+
+    <div class="pd-accordion-item">
+      <button class="pd-accordion-btn" onclick="pdToggle(this)">
+        Is Wi-Fi available at the hotel?
+        <span class="pd-chevron">&#8964;</span>
+      </button>
+      <div class="pd-accordion-content">
+        <p class="pd-info-para">Yes, complimentary Wi-Fi is available throughout the hotel. Marriott Bonvoy members enjoy free Wi-Fi as a standard benefit.</p>
+      </div>
+    </div>
+
+    <div class="pd-accordion-item">
+      <button class="pd-accordion-btn" onclick="pdToggle(this)">
+        What dining options are available at Four Points by Sheraton Auckland?
+        <span class="pd-chevron">&#8964;</span>
+      </button>
+      <div class="pd-accordion-content">
+        <p class="pd-info-para">The hotel features Auckland Gates Cafe which offers 24-hour a la carte dining alongside New Zealand &amp; Continental buffet, breakfast, lunch, Hi-Tea and Dinner.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER NAV SECTION
+  ══════════════════════════════════════ -->
+  <section class="footer-nav-section">
+    <div class="fn-brand">Four Points&#174; by Sheraton Auckland</div>
+    <div class="fn-dividers">
+      <div class="fn-divider-line"></div>
+      <div class="fn-divider-line"></div>
+    </div>
+    <div class="fn-grid">
+      <!-- Column 1 -->
+      <div class="fn-links">
+        <a href="index.html" class="fn-link">Overview</a>
+        <a href="gallery.html" class="fn-link">Photos</a>
+        <a href="rooms.html" class="fn-link">Rooms</a>
+        <a href="dining.html" class="fn-link">Drink + Eat</a>
+        <a href="experiences.html" class="fn-link">Experiences</a>
+      </div>
+      <!-- Column 2 -->
+      <div class="fn-links">
+        <a href="events.html" class="fn-link">Events</a>
+      </div>
+      <!-- Column 3: Address -->
+      <div class="fn-address">
+        396 QUEEN STREET, MAIN RECEPTION ENTRANCE<br>
+        110 MAYORAL DR,<br>
+        AUCKLAND, NEW ZEALAND, 1010<br>
+        FAX: +64 9 871 5126
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       MAIN FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="main-footer">
+
+    <!-- Breadcrumb -->
+    <div class="footer-breadcrumb">
+      <a href="#">Marriott Bonvoy</a>
+      <span class="sep">&#8250;</span>
+      <a href="#">New Zealand</a>
+      <span class="sep">&#8250;</span>
+      <a href="#">Auckland</a>
+      <span class="sep">&#8250;</span>
+      <span>Four Points by Sheraton Auckland</span>
+    </div>
+
+    <!-- Top Destinations -->
+    <div class="footer-accordion-item">
+      <button class="footer-acc-btn" onclick="footerAccToggle(this)">
+        Top Destinations
+        <span class="footer-acc-chevron">&#8964;</span>
+      </button>
+      <div class="footer-acc-content">
+        <div class="footer-acc-links">
+          <a href="#">Auckland Hotels</a>
+          <a href="#">Wellington Hotels</a>
+          <a href="#">Christchurch Hotels</a>
+          <a href="#">Queenstown Hotels</a>
+          <a href="#">Sydney Hotels</a>
+          <a href="#">Melbourne Hotels</a>
+          <a href="#">Singapore Hotels</a>
+          <a href="#">Dubai Hotels</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- For Guests -->
+    <div class="footer-accordion-item">
+      <button class="footer-acc-btn" onclick="footerAccToggle(this)">
+        For Guests
+        <span class="footer-acc-chevron">&#8964;</span>
+      </button>
+      <div class="footer-acc-content">
+        <div class="footer-acc-links">
+          <a href="#">Marriott Bonvoy</a>
+          <a href="#">Special Offers</a>
+          <a href="#">Gift Cards</a>
+          <a href="#">Travel Packages</a>
+          <a href="#">Meeting &amp; Events</a>
+          <a href="#">Loyalty Program</a>
+          <a href="#">Mobile App</a>
+          <a href="#">Customer Service</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our Company -->
+    <div class="footer-accordion-item">
+      <button class="footer-acc-btn" onclick="footerAccToggle(this)">
+        Our Company
+        <span class="footer-acc-chevron">&#8964;</span>
+      </button>
+      <div class="footer-acc-content">
+        <div class="footer-acc-links">
+          <a href="#">About Marriott</a>
+          <a href="#">Careers</a>
+          <a href="#">Investor Relations</a>
+          <a href="#">Social Responsibility</a>
+          <a href="#">Sustainability</a>
+          <a href="#">Newsroom</a>
+          <a href="#">Franchise Development</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Follow Us -->
+    <div class="footer-social-row">
+      <span class="footer-follow-label">Follow us</span>
+      <a href="#" class="footer-social-icon"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="footer-social-icon"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="footer-social-icon"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" class="footer-social-icon"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" class="footer-social-icon"><i class="fab fa-youtube"></i></a>
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer-copyright-row">
+      <span class="footer-copyright-text">&copy; 1996 &ndash; 2026 Marriott International, Inc. All rights reserved. Marriott Proprietary Information</span>
+      <div class="footer-lang"><i class="fas fa-globe"></i> English</div>
+    </div>
+
+    <!-- Legal Links -->
+    <div class="footer-legal-row">
+      <a href="#">Tracking Preferences</a>
+      <a href="#">Careers</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Program Terms &amp; Conditions</a>
+      <a href="#">Privacy Center</a>
+      <a href="#">Your Privacy Choices</a>
+      <a href="#">Digital Accessibility</a>
+      <a href="#">Sustainability in the Supply Chain</a>
+      <a href="#">Site Map</a>
+      <a href="#">Hotel Site Map</a>
+      <a href="#">Help</a>
+    </div>
+
+  </footer>
+
+  <!-- ══════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════ -->
+  <script>
+    /* --- SLIDER --- */
+    const slides = document.querySelectorAll('.slide');
+    const dots   = document.querySelectorAll('.slider-dot');
+    let current  = 0;
+    let timer;
+
+    function goTo(idx) {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (idx + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+
+    function startAuto() {
+      timer = setInterval(() => goTo(current + 1), 5000);
+    }
+    function resetAuto() {
+      clearInterval(timer);
+      startAuto();
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => { goTo(current - 1); resetAuto(); });
+    document.getElementById('next-btn').addEventListener('click', () => { goTo(current + 1); resetAuto(); });
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => { goTo(+dot.dataset.index); resetAuto(); });
+    });
+
+    /* Swipe support for mobile */
+    let touchStartX = 0;
+    const hero = document.getElementById('hero');
+    hero.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    hero.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 40) { goTo(diff > 0 ? current + 1 : current - 1); resetAuto(); }
+    });
+
+    startAuto();
+
+    /* --- BOOKING DATES: set today & tomorrow --- */
+    const days  = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const today    = new Date();
+    const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+
+    function fmt(d) {
+      return days[d.getDay()] + ', ' + months[d.getMonth()] + ' ' + d.getDate();
+    }
+    document.getElementById('checkin-display').textContent  = fmt(today);
+    document.getElementById('checkout-display').textContent = fmt(tomorrow);
+
+    /* ══════════════════════════════════════
+       DATE PICKER
+    ══════════════════════════════════════ */
+    const DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const MONTHS = ['January','February','March','April','May','June',
+                    'July','August','September','October','November','December'];
+    const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun',
+                          'Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    let dpViewYear, dpViewMonth;   // left calendar base
+    let dpCheckIn  = null;         // Date obj
+    let dpCheckOut = null;         // Date obj
+    let dpSelecting = 'in';        // 'in' | 'out'
+
+    function openDatePicker() {
+      const today = new Date();
+      dpViewYear  = today.getFullYear();
+      dpViewMonth = today.getMonth();
+      renderCalendars();
+      document.getElementById('dp-overlay').classList.add('open');
+    }
+    function closeDatePicker() {
+      document.getElementById('dp-overlay').classList.remove('open');
+    }
+    function closeDatePickerOutside(e) {
+      if (e.target === document.getElementById('dp-overlay')) closeDatePicker();
+    }
+
+    function setMode(mode) {
+      document.getElementById('btn-specific').classList.toggle('active', mode === 'specific');
+      document.getElementById('btn-flexible').classList.toggle('active', mode === 'flexible');
+    }
+
+    function changeMonth(dir) {
+      dpViewMonth += dir;
+      if (dpViewMonth > 11) { dpViewMonth = 0; dpViewYear++; }
+      if (dpViewMonth < 0)  { dpViewMonth = 11; dpViewYear--; }
+      renderCalendars();
+    }
+
+    function renderCalendars() {
+      // left = dpViewMonth, right = dpViewMonth+1
+      const rightMonth = dpViewMonth === 11 ? 0  : dpViewMonth + 1;
+      const rightYear  = dpViewMonth === 11 ? dpViewYear + 1 : dpViewYear;
+
+      renderOneCalendar('cal-left',  dpViewYear,  dpViewMonth);
+      renderOneCalendar('cal-right', rightYear,   rightMonth);
+    }
+
+    function renderOneCalendar(elId, year, month) {
+      const el    = document.getElementById(elId);
+      const today = new Date(); today.setHours(0,0,0,0);
+
+      // Header
+      let html = `<div class="dp-cal-header">${MONTHS[month]} ${year}</div>`;
+
+      // Day names
+      html += '<div class="dp-day-names">';
+      DAYS.forEach(d => { html += `<div class="dp-day-name">${d}</div>`; });
+      html += '</div>';
+
+      // Days grid
+      html += '<div class="dp-days">';
+
+      const firstDay = new Date(year, month, 1).getDay(); // 0=Sun
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const prevDays    = new Date(year, month, 0).getDate();
+
+      // Blank cells before month starts (prev month days)
+      for (let i = 0; i < firstDay; i++) {
+        const d = prevDays - firstDay + 1 + i;
+        html += `<div class="dp-day dp-day-other">${d}</div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const date = new Date(year, month, d);
+        date.setHours(0,0,0,0);
+        const isPast     = date < today;
+        const isToday    = date.getTime() === today.getTime();
+        const isCheckIn  = dpCheckIn  && date.getTime() === dpCheckIn.getTime();
+        const isCheckOut = dpCheckOut && date.getTime() === dpCheckOut.getTime();
+        const inRange    = dpCheckIn && dpCheckOut && date > dpCheckIn && date < dpCheckOut;
+
+        let cls = 'dp-day';
+        if (isPast)     cls += ' dp-day-disabled';
+        if (isToday)    cls += ' dp-day-today';
+        if (isCheckIn)  cls += ' dp-day-selected dp-day-range-start';
+        if (isCheckOut) cls += ' dp-day-selected dp-day-range-end';
+        if (inRange)    cls += ' dp-day-in-range';
+
+        const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const clickAttr = isPast ? '' : `onclick="selectDate('${dateStr}')"`;
+
+        html += `<div class="${cls}" ${clickAttr}>${d}</div>`;
+      }
+
+      // Trailing cells (next month days)
+      const totalCells = firstDay + daysInMonth;
+      const trailing   = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+      for (let i = 1; i <= trailing; i++) {
+        html += `<div class="dp-day dp-day-other">${i}</div>`;
+      }
+
+      html += '</div>';
+      el.innerHTML = html;
+    }
+
+    function doneDatePicker() {
+      updateBookingDisplay();
+      closeDatePicker();
+    }
+
+    function selectDate(dateStr) {
+      const date = new Date(dateStr);
+      date.setHours(0,0,0,0);
+
+      if (dpSelecting === 'in' || (dpCheckIn && dpCheckOut)) {
+        // Start new selection
+        dpCheckIn  = date;
+        dpCheckOut = null;
+        dpSelecting = 'out';
+      } else {
+        // Second click = check-out
+        if (date <= dpCheckIn) {
+          dpCheckIn  = date;
+          dpCheckOut = null;
+          dpSelecting = 'out';
+        } else {
+          dpCheckOut  = date;
+          dpSelecting = 'in';
+          // Update display, keep open so user can hit Done
+          updateBookingDisplay();
+        }
+      }
+      renderCalendars();
+    }
+
+    function updateBookingDisplay() {
+      if (!dpCheckIn) return;
+      const fmtDate = (d) => {
+        return DAYS[d.getDay()] + ', ' + MONTHS_SHORT[d.getMonth()] + ' ' + d.getDate();
+      };
+      document.getElementById('checkin-display').textContent  = fmtDate(dpCheckIn);
+      document.getElementById('checkout-display').textContent = dpCheckOut ? fmtDate(dpCheckOut) : '—';
+
+      if (dpCheckIn && dpCheckOut) {
+        const nights = Math.round((dpCheckOut - dpCheckIn) / (1000*60*60*24));
+        document.getElementById('nights-label').textContent =
+          `Dates (${nights} Night${nights !== 1 ? 's' : ''})`;
+      }
+    }
+
+    /* ══════════════════════════════════════
+       ROOMS & SUITES SLIDER
+    ══════════════════════════════════════ */
+    let rsPos = 0;
+    const RS_MAX = 4; // positions 0–4 (total 5)
+
+    /* --- ROOMS & GUESTS --- */
+    let rgRooms = 1, rgAdults = 1, rgChildren = 0;
+
+    function openRoomGuests() {
+      document.getElementById('rg-overlay').classList.add('open');
+      document.getElementById('rg-chevron').style.transform = 'rotate(180deg)';
+    }
+    function closeRoomGuests() {
+      document.getElementById('rg-overlay').classList.remove('open');
+      document.getElementById('rg-chevron').style.transform = 'rotate(0deg)';
+    }
+    function closeRGOutside(e) {
+      if (e.target === document.getElementById('rg-overlay')) closeRoomGuests();
+    }
+    function rgChange(type, dir) {
+      if (type === 'rooms') {
+        rgRooms = Math.max(1, Math.min(3, rgRooms + dir));
+        document.getElementById('rooms-count').textContent = rgRooms;
+        document.getElementById('rooms-minus').disabled = rgRooms <= 1;
+        document.getElementById('rooms-plus').disabled = rgRooms >= 3;
+      } else if (type === 'adults') {
+        rgAdults = Math.max(1, Math.min(8, rgAdults + dir));
+        document.getElementById('adults-count').textContent = rgAdults;
+        document.getElementById('adults-minus').disabled = rgAdults <= 1;
+        document.getElementById('adults-plus').disabled = rgAdults >= 8;
+      } else {
+        rgChildren = Math.max(0, Math.min(8, rgChildren + dir));
+        document.getElementById('children-count').textContent = rgChildren;
+        document.getElementById('children-minus').disabled = rgChildren <= 0;
+        document.getElementById('children-plus').disabled = rgChildren >= 8;
+      }
+    }
+    function doneRoomGuests() {
+      const roomTxt = rgRooms + (rgRooms === 1 ? ' Room' : ' Rooms');
+      const adultTxt = rgAdults + (rgAdults === 1 ? ' Adult' : ' Adults');
+      const childTxt = rgChildren > 0 ? ', ' + rgChildren + (rgChildren === 1 ? ' Child' : ' Children') : '';
+      document.getElementById('rg-display').textContent = roomTxt + ', ' + adultTxt + childTxt;
+      closeRoomGuests();
+    }
+
+    /* --- FOOTER ACCORDION --- */
+    function footerAccToggle(btn) {
+      const content = btn.nextElementSibling;
+      const isOpen = content.classList.contains('open');
+      content.classList.toggle('open', !isOpen);
+      btn.classList.toggle('open', !isOpen);
+    }
+
+    /* --- PROPERTY DETAILS ACCORDION --- */
+    function pdToggle(btn) {
+      const content = btn.nextElementSibling;
+      const isOpen = content.classList.contains('open');
+      content.classList.toggle('open', !isOpen);
+      btn.classList.toggle('open', !isOpen);
+    }
+
+    /* --- MORE WAYS TAB SWITCH --- */
+    function mweysSwitch(btn, panelId) {
+      document.querySelectorAll('.mweys-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.mweys-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+
+    /* --- AMENITIES TAB SWITCH --- */
+    function amSwitch(btn, panelId) {
+      document.querySelectorAll('.am-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.am-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+
+    function rsMove(dir) {
+      rsPos += dir;
+      if (rsPos < 0) rsPos = 0;
+      if (rsPos > RS_MAX) rsPos = RS_MAX;
+
+      const track   = document.getElementById('rs-track');
+      const cards   = track.querySelectorAll('.rs-card');
+      if (!cards.length) return;
+
+      const cardW   = cards[0].offsetWidth + 14; // card width + gap
+      track.style.transform = `translateX(-${rsPos * cardW}px)`;
+
+      // Counter
+      document.getElementById('rs-cur').textContent = String(rsPos + 1).padStart(2, '0');
+
+      // Progress bar
+      document.getElementById('rs-fill').style.width = (rsPos / RS_MAX * 100) + '%';
+
+      // Disable Prev/Next at boundaries
+      document.getElementById('rs-prev').disabled = rsPos === 0;
+      document.getElementById('rs-next').disabled = rsPos === RS_MAX;
+    }
+
+    // Initialise progress bar at 0%
+    document.getElementById('rs-fill').style.width = '0%';
+
+    /* ══════════════════════════════════════
+       WELCOME TOGGLE
+    ══════════════════════════════════════ */
+    /* --- WELCOME TOGGLE --- */
+    const fullText = document.getElementById('welcome-text').innerHTML;
+    const shortText = `Four Points by Sheraton Auckland is in one of the best hotels in Auckland and known for its comfort, convenience, and quality service. Step out for great local shopping, sports, museums and more. We're just minutes away from the city's historic downtown and financial center. <a class="see-link" onclick="toggleWelcome(this)">See More</a>`;
+    let expanded = true;
+
+    function toggleWelcome(link) {
+      const p = document.getElementById('welcome-text');
+      if (expanded) {
+        p.innerHTML = shortText;
+        expanded = false;
+      } else {
+        p.innerHTML = fullText;
+        expanded = true;
+      }
+    }
+  </script>
+
+</body>
+</html>
