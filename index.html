@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Four Points by Sheraton Lahore | Overview</title>
+  <title>Four Points by Sheraton Auckland | Overview</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -89,6 +89,29 @@
     }
     .nav-links li a:hover { color: #111; border-bottom-color: #999; }
     .nav-links li a.active { font-weight: 700; color: #111; border-bottom-color: #111; }
+
+    /* Mobile Nav Drawer */
+    .mobile-nav-drawer {
+      display: none;
+      position: fixed;
+      top: 80px; left: 0; right: 0;
+      background: #fff;
+      z-index: 990;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      padding: 16px 24px 24px;
+      border-top: 1px solid #eee;
+    }
+    .mobile-nav-drawer.open { display: block; }
+    .mobile-nav-drawer ul { list-style: none; }
+    .mobile-nav-drawer ul li { border-bottom: 1px solid #f0f0f0; }
+    .mobile-nav-drawer ul li a {
+      display: block;
+      padding: 14px 4px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #111;
+    }
+    .mobile-nav-drawer ul li a.active { color: #2D8FB3; font-weight: 700; }
 
     /* Hamburger */
     .hamburger {
@@ -1390,7 +1413,9 @@
       .booking-col { padding: 12px 0; }
       /* Amenities single col on small screens */
       .am-grid { grid-template-columns: 1fr; }
-      .am-tab { padding: 8px 12px; font-size: 12px; }
+      .amenities-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; flex-wrap: nowrap; justify-content: flex-start; padding-bottom: 2px; scrollbar-width: none; }
+      .amenities-tabs::-webkit-scrollbar { display: none; }
+      .am-tab { padding: 10px 16px; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
       /* Rooms slider full width */
       .rs-card { width: calc(88% - 10px); }
       /* More Ways */
@@ -1436,17 +1461,30 @@
       <li><a href="events.html">Events</a></li>
     </ul>
 
-    <button class="hamburger" onclick="this.classList.toggle('open')" aria-label="Menu">
+    <button class="hamburger" id="hamburger-btn" onclick="toggleMobileNav()" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
   </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav">
+    <ul>
+      <li><a href="index.html" class="active">Overview</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="rooms.html">Accommodations</a></li>
+      <li><a href="dining.html">Dining</a></li>
+      <li><a href="experiences.html">Experiences</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
 
   <!-- ══════════════════════════════════════
        HOTEL INFO BAR
   ══════════════════════════════════════ -->
   <div class="hotel-bar">
     <div class="hotel-bar-left">
-      <span class="hotel-name">Four Points by Sheraton Lahore</span>
+      <span class="hotel-name">Four Points by Sheraton Auckland</span>
       <div class="hotel-rating">
         <div class="rating-dots">
           <div class="rating-dot"></div>
@@ -1601,7 +1639,7 @@
   <div class="hero" id="hero">
 
     <div class="slide active">
-      <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1920&q=85&fit=crop" alt="Four Points by Sheraton Lahore Exterior" />
+      <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1920&q=85&fit=crop" alt="Four Points by Sheraton Auckland Exterior" />
     </div>
 
     <div class="slide">
@@ -1678,7 +1716,7 @@
     </div><!-- /rs-inner -->
 
     <!-- Cards track (outside padding so 3rd card bleeds to edge) -->
-    <div style="padding-left:32px; overflow:hidden;">
+    <div class="rs-track-wrap" style="padding-left:32px; overflow:hidden;">
       <div class="rs-track" id="rs-track">
 
         <!-- Card 1: Classic Room -->
@@ -2673,6 +2711,22 @@
       document.getElementById(panelId).classList.add('active');
     }
 
+    /* --- MOBILE NAV --- */
+    function toggleMobileNav() {
+      const drawer = document.getElementById('mobile-nav');
+      const btn = document.getElementById('hamburger-btn');
+      drawer.classList.toggle('open');
+      btn.classList.toggle('open');
+    }
+    document.addEventListener('click', function(e) {
+      const drawer = document.getElementById('mobile-nav');
+      const btn = document.getElementById('hamburger-btn');
+      if (drawer.classList.contains('open') && !drawer.contains(e.target) && !btn.contains(e.target)) {
+        drawer.classList.remove('open');
+        btn.classList.remove('open');
+      }
+    });
+
     /* --- AMENITIES TAB SWITCH --- */
     function amSwitch(btn, panelId) {
       document.querySelectorAll('.am-tab').forEach(t => t.classList.remove('active'));
@@ -2706,6 +2760,31 @@
 
     // Initialise progress bar at 0%
     document.getElementById('rs-fill').style.width = '0%';
+
+    // Touch swipe support for rooms slider
+    (function() {
+      const wrap = document.querySelector('.rs-track-wrap');
+      let startX = 0, startY = 0, swiping = false;
+      wrap.addEventListener('touchstart', function(e) {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        swiping = false;
+      }, { passive: true });
+      wrap.addEventListener('touchmove', function(e) {
+        const dx = Math.abs(e.touches[0].clientX - startX);
+        const dy = Math.abs(e.touches[0].clientY - startY);
+        if (dx > dy && dx > 5) {
+          swiping = true;
+          e.preventDefault();
+        }
+      }, { passive: false });
+      wrap.addEventListener('touchend', function(e) {
+        if (!swiping) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 25) rsMove(dx < 0 ? 1 : -1);
+        swiping = false;
+      }, { passive: true });
+    })();
 
     /* ══════════════════════════════════════
        WELCOME TOGGLE
